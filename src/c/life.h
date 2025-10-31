@@ -12,7 +12,14 @@
 #define ARRAY_SIZE ((TOTAL_BITS + 7) / 8) 
 
 typedef struct {
+    int x, y;
+    int width, height;
+    bool is_dirty;
+} DirtyRegion;
+
+typedef struct {
     uint8_t data[ARRAY_SIZE];
+    DirtyRegion dirty;
 } GOLGrid;
 
 // Initialize (clear all bits to 0)
@@ -34,9 +41,6 @@ int grid_lives(int submatrix[3][3], const int rule[RULE_SIZE]);
 
 void gol_clear_grid(GOLGrid *grid);
 
-void gol_set_grid_cell(GOLGrid *grid, int row, int col, int value);
-
-int gol_get_grid_cel(GOLGrid *grid, int row, int col);
 
 void gol_copy_grid(GOLGrid *grid1, GOLGrid *grid2);
 

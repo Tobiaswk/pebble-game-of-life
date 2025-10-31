@@ -55,6 +55,10 @@ static void s_gol_update_proc(Layer *layer, GContext *ctx) {
   time_t now = time(NULL);
   struct tm *tick_time = localtime(&now);
 
+  // Clear entire screen to black in one operation
+  graphics_context_set_fill_color(ctx, GColorBlack);
+  graphics_fill_rect(ctx, layer_get_bounds(s_gol_layer), 0, GCornerNone);
+
   gol_draw_grid(&s_gol_grid, ctx);
   gol_update_grid_n_generations(1, &s_gol_grid, &s_gol_grid_aux, s_gol_rule);
   /* gol_generation++; */
