@@ -146,12 +146,12 @@ void gol_draw_grid(GOLGrid *grid, GContext *ctx) {
     for (int col = dirty.origin.x; col < dirty.origin.x + dirty.size.w; col++) {
       // We never draw cells over time area for readabilty
       if ((((col >= 0 && col <= 74) || col > 100) ||
-            ((row >= 0 && row <= 12) || row > 131))) {
+           ((row >= 0 && row <= 12) || row > 131))) {
         // We only draw if ther is a cell
         if (gol_grid_get(grid, row, col)) {
           graphics_context_set_stroke_color(ctx, GColorWhite);
           graphics_draw_pixel(ctx, GPoint(row, col));
-        draw++;
+          draw++;
         }
       }
     }
