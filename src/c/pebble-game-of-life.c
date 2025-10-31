@@ -9,10 +9,10 @@ static Window *s_window;
 static TextLayer *s_text_layer;
 static Layer* s_gol_layer;
 
-static int gol_generation = 0;
-static int gol_rule[] = GOL_RULE_DEFAULT;
-static GOLGrid gol_grid;
-static GOLGrid gol_grid_aux;
+static int s_gol_generation = 0;
+static int s_gol_rule[] = GOL_RULE_DEFAULT;
+static GOLGrid s_gol_grid;
+static GOLGrid s_gol_grid_aux;
 
 static void prv_select_click_handler(ClickRecognizerRef recognizer,
                                      void *context) {
@@ -54,8 +54,8 @@ static void s_gol_update_proc(Layer *layer, GContext *ctx) {
   time_t now = time(NULL);
   struct tm *tick_time = localtime(&now);
 
-  /* gol_update_grid_n_generations(1, &gol_grid, &gol_grid_aux, gol_rule); */
-  /* gol_draw_grid(&gol_grid, ctx); */
+  gol_update_grid_n_generations(1, &s_gol_grid, &s_gol_grid_aux, s_gol_rule);
+  gol_draw_grid(&s_gol_grid, ctx);
   /* gol_generation++; */
 
   static char time_buffer[16];
@@ -91,10 +91,10 @@ static void prv_window_unload(Window *window) {
 }
 
 static void prv_init(void) {
-  gol_grid_init(&gol_grid);
-  gol_grid_init(&gol_grid_aux);
+  gol_grid_init(&s_gol_grid);
+  gol_grid_init(&s_gol_grid_aux);
 
-  gol_randomize_grid(&gol_grid);
+  gol_randomize_grid(&s_gol_grid);
 
   s_window = window_create();
   window_set_click_config_provider(s_window, prv_click_config_provider);
