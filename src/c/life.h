@@ -43,5 +43,6 @@ void gol_copy_grid(GOLGrid *grid1, GOLGrid *grid2);
 void gol_update_grid(GOLGrid *grid1, GOLGrid *grid2, const int rule[RULE_SIZE]);
 
 void gol_update_grid_n_generations(int n, GOLGrid *grid1, GOLGrid *grid2,
+                                   const int rule[RULE_SIZE]);
 
 void gol_draw_grid(GOLGrid *grid, GContext *ctx);
