@@ -1,12 +1,12 @@
 {
-  "name": "pebble-game-of-life",
-  "author": "MakeAwesomeHappen",
+  "name": "pebble-gol",
+  "author": "Tobias Westergaard Kjeldsen",
   "version": "1.0.0",
   "keywords": ["pebble-app"],
   "private": true,
   "dependencies": {},
   "pebble": {
-    "displayName": "pebble-game-of-life",
+    "displayName": "Game of Life",
     "uuid": "94cc0d4d-ae22-4bca-a747-a6b4d746f207",
     "sdkVersion": "3",
     "enableMultiJS": true,
@@ -19,13 +19,20 @@
       "flint"
     ],
     "watchapp": {
-      "watchface": false
+      "watchface": true
     },
     "messageKeys": [
       "dummy"
     ],
     "resources": {
-      "media": []
+      "media": [
+          {
+              "characterRegex": "[:0-9]",
+              "type": "font",
+              "name": "BLOCK_FONT_33",
+              "file": "blocked.ttf"
+          }
+      ]
     }
   }
 }

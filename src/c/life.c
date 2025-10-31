@@ -28,10 +28,6 @@ int gol_grid_get(const GOLGrid *grid, int row, int col) {
     return (grid->data[byte_idx] >> bit_idx) & 1;
 }
 
-int rule[3] = {3, 2, 3}; // Default rule
-
-int n = 4;
-
 int gol_cell_lives(int submatrix[3][3], const int rule[RULE_SIZE])
 {
 	int cell = submatrix[1][1];
