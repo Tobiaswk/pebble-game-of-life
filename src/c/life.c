@@ -129,8 +129,17 @@ void gol_update_grid_n_generations(int n, GOLGrid *grid1, GOLGrid *grid2,
 void gol_draw_grid(GOLGrid *grid, GContext *ctx) {
   for (int row = 0; row < HEIGHT; row++) {
     for (int col = 0; col < WIDTH; col++) {
-      if(!gol_grid_get(grid, row, col)) {
-        graphics_draw_rect(ctx, GRect(row, col, 1, 1));
+      graphics_context_set_stroke_color(ctx, GColorBlack);
+      graphics_draw_rect(ctx, GRect(row, col, 1, 1));
+
+      // We never draw cells over time area for readabilty
+      if ((((col >= 0 && col <= 74) || col > 100) ||
+            ((row >= 0 && row <= 12) || row > 131))) {
+        // We only draw if ther is a cell
+        if (gol_grid_get(grid, row, col)) {
+          graphics_context_set_stroke_color(ctx, GColorWhite);
+          graphics_draw_rect(ctx, GRect(row, col, 1, 1));
+        }
       }
     }
   }
