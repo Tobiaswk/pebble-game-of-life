@@ -37,8 +37,6 @@ int gol_grid_get(const GOLGrid *grid, int row, int col);
 
 void gol_randomize_grid(GOLGrid *grid);
 
-int grid_lives(int submatrix[3][3], const int rule[RULE_SIZE]);
-
 void gol_clear_grid(GOLGrid *grid);
 
 
