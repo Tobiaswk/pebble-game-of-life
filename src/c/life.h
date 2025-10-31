@@ -1,11 +1,10 @@
 #pragma once
 
-#define RULE_SIZE 3
-
 #include <stdio.h>
 #include <stdint.h>
 #include <pebble.h>
 
+#define RULE_SIZE 3
 #define GOL_RULE_DEFAULT {3, 2, 3}
 #define HEIGHT 144
 #define WIDTH 168
