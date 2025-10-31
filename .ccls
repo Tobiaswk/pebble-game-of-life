@@ -1,0 +1,4 @@
+clang
+-include./build/basalt/src/resource_ids.auto.h
+-I/home/tobias/.pebble-sdk/SDKs/4.5/sdk-core/pebble/basalt/include
+
