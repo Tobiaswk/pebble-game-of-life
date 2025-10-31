@@ -74,6 +74,8 @@ void gol_copy_grid(GOLGrid *grid1,
   for (int row = 1; row < HEIGHT + 1; row++) {
     for (int col = 1; col < WIDTH + 1; col++) {
       gol_grid_set(grid2, row, col, gol_grid_get(grid1, row, col));
+    memcpy(grid2->data, grid1->data, ARRAY_SIZE);
+}
     }
   }
 }
@@ -130,7 +132,7 @@ void gol_draw_grid(GOLGrid *grid, GContext *ctx) {
   for (int row = 0; row < HEIGHT; row++) {
     for (int col = 0; col < WIDTH; col++) {
       graphics_context_set_stroke_color(ctx, GColorBlack);
-      graphics_draw_rect(ctx, GRect(row, col, 1, 1));
+      graphics_draw_pixel(ctx, GPoint(row, col ));
 
       // We never draw cells over time area for readabilty
       if ((((col >= 0 && col <= 74) || col > 100) ||
@@ -138,9 +140,11 @@ void gol_draw_grid(GOLGrid *grid, GContext *ctx) {
         // We only draw if ther is a cell
         if (gol_grid_get(grid, row, col)) {
           graphics_context_set_stroke_color(ctx, GColorWhite);
-          graphics_draw_rect(ctx, GRect(row, col, 1, 1));
+          graphics_draw_pixel(ctx, GPoint(row, col));
         }
       }
+
     }
   }
+
 }

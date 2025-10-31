@@ -8,8 +8,8 @@
 #define GOL_RULE_DEFAULT {3, 2, 3}
 #define HEIGHT 144
 #define WIDTH 168
-#define TOTAL_BITS (HEIGHT * WIDTH)
-#define ARRAY_SIZE ((TOTAL_BITS + 7) / 8)  // 3024 bytes
+#define TOTAL_BITS (HEIGHT * (WIDTH +2))
+#define ARRAY_SIZE ((TOTAL_BITS + 7) / 8) 
 
 typedef struct {
     uint8_t data[ARRAY_SIZE];
