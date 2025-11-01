@@ -1,38 +1,39 @@
 {
-  "name": "pebble-gol",
-  "author": "Tobias Westergaard Kjeldsen",
-  "version": "1.0.0",
-  "keywords": ["pebble-app"],
-  "private": true,
-  "dependencies": {},
-  "pebble": {
-    "displayName": "Game of Life",
-    "uuid": "94cc0d4d-ae22-4bca-a747-a6b4d746f207",
-    "sdkVersion": "3",
-    "enableMultiJS": true,
-    "targetPlatforms": [
-      "aplite",
-      "basalt",
-      "chalk",
-      "diorite",
-      "emery",
-      "flint"
-    ],
-    "watchapp": {
-      "watchface": true
-    },
-    "messageKeys": [
-      "dummy"
-    ],
-    "resources": {
-      "media": [
-          {
-              "characterRegex": "[:0-9]",
-              "type": "font",
-              "name": "BLOCK_FONT_23",
-              "file": "blocked.ttf"
-          }
-      ]
+    "name": "pebble-gol",
+    "author": "Tobias Westergaard Kjeldsen",
+    "version": "1.0.0",
+    "keywords": ["pebble-app"],
+    "private": true,
+    "capabilities": [ "configurable" ],
+    "dependencies": {},
+    "pebble": {
+        "displayName": "Game of Life",
+        "uuid": "94cc0d4d-ae22-4bca-a747-a6b4d746f207",
+        "sdkVersion": "3",
+        "enableMultiJS": true,
+        "targetPlatforms": [
+            "aplite",
+            "basalt",
+            "chalk",
+            "diorite",
+            "emery",
+            "flint"
+        ],
+        "watchapp": {
+            "watchface": true
+        },
+        "messageKeys": [
+            "dummy"
+        ],
+        "resources": {
+            "media": [
+                {
+                    "characterRegex": "[:0-9]",
+                    "type": "font",
+                    "name": "BLOCK_FONT_23",
+                    "file": "blocked.ttf"
+                }
+            ]
+        }
     }
-  }
 }

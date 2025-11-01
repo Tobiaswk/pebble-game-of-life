@@ -49,6 +49,42 @@ void gol_randomize_grid(GOLGrid *grid) {
       gol_grid_set(grid, row, col, rand() % 2);
     }
   }
+/* gol_grid_set(grid, 74, 50, 1); */
+/* gol_grid_set(grid, 72, 51, 1); */
+/* gol_grid_set(grid, 74, 51, 1); */
+/* gol_grid_set(grid, 62, 52, 1); */
+/* gol_grid_set(grid, 63, 52, 1); */
+/* gol_grid_set(grid, 70, 52, 1); */
+/* gol_grid_set(grid, 71, 52, 1); */
+/* gol_grid_set(grid, 84, 52, 1); */
+/* gol_grid_set(grid, 85, 52, 1); */
+/* gol_grid_set(grid, 61, 53, 1); */
+/* gol_grid_set(grid, 65, 53, 1); */
+/* gol_grid_set(grid, 70, 53, 1); */
+/* gol_grid_set(grid, 71, 53, 1); */
+/* gol_grid_set(grid, 84, 53, 1); */
+/* gol_grid_set(grid, 85, 53, 1); */
+/* gol_grid_set(grid, 50, 54, 1); */
+/* gol_grid_set(grid, 51, 54, 1); */
+/* gol_grid_set(grid, 60, 54, 1); */
+/* gol_grid_set(grid, 66, 54, 1); */
+/* gol_grid_set(grid, 70, 54, 1); */
+/* gol_grid_set(grid, 71, 54, 1); */
+/* gol_grid_set(grid, 50, 55, 1); */
+/* gol_grid_set(grid, 51, 55, 1); */
+/* gol_grid_set(grid, 60, 55, 1); */
+/* gol_grid_set(grid, 64, 55, 1); */
+/* gol_grid_set(grid, 66, 55, 1); */
+/* gol_grid_set(grid, 67, 55, 1); */
+/* gol_grid_set(grid, 72, 55, 1); */
+/* gol_grid_set(grid, 74, 55, 1); */
+/* gol_grid_set(grid, 60, 56, 1); */
+/* gol_grid_set(grid, 66, 56, 1); */
+/* gol_grid_set(grid, 74, 56, 1); */
+/* gol_grid_set(grid, 61, 57, 1); */
+/* gol_grid_set(grid, 65, 57, 1); */
+/* gol_grid_set(grid, 62, 58, 1); */
+/* gol_grid_set(grid, 63, 58, 1); */
 }
 
 void gol_clear_grid(GOLGrid *grid) { gol_grid_init(grid); }
@@ -62,6 +98,7 @@ void gol_update_grid(GOLGrid *grid1, GOLGrid *grid2,
   int min_row = HEIGHT, max_row = 0;
   int min_col = WIDTH, max_col = 0;
   bool changed = false;
+
   for (int row = 1; row < HEIGHT; row++) {
     for (int col = 1; col < WIDTH; col++) {
       int pre_row = row - 1;

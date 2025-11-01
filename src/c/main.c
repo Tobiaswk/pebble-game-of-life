@@ -1,18 +1,32 @@
-#include <pebble.h>
 #include "life.h"
+#include "pebble_extensions.h"
+#include <pebble.h>
+
+static uint32_t PERSIST_KEY = 0;
 
 static time_t last_update = 0;
 
 static GFont s_font;
 static Window *s_window;
 static TextLayer *s_text_layer;
-static Layer* s_gol_layer;
+static Layer *s_gol_layer;
 static int s_current_frame = 0;
 
 static int s_gol_generation = 0;
 static int s_gol_rule[] = GOL_RULE_DEFAULT;
 static GOLGrid s_gol_grid;
 static GOLGrid s_gol_grid_aux;
+
+static void prv_persist_state(void) {
+  persist_write_data_chunked(PERSIST_KEY, &s_gol_grid, sizeof(GOLGrid));
+}
+
+static void prv_load_state(void) {
+  if (persist_exists(PERSIST_KEY))
+    persist_read_data_chunked(PERSIST_KEY, &s_gol_grid, sizeof(GOLGrid));
+  else
+    gol_randomize_grid(&s_gol_grid);
+}
 
 static void prv_select_click_handler(ClickRecognizerRef recognizer,
                                      void *context) {
@@ -34,10 +48,9 @@ static void prv_click_config_provider(void *context) {
   window_single_click_subscribe(BUTTON_ID_DOWN, prv_down_click_handler);
 }
 
-static void 
-prv_tick_handler(struct tm *tick_time, TimeUnits units_changed) {
+static void prv_tick_handler(struct tm *tick_time, TimeUnits units_changed) {
   time_t current_time = time(NULL);
-  
+
   if (current_time - last_update >= 1) {
     layer_mark_dirty(s_gol_layer);
     last_update = current_time;
@@ -60,7 +73,8 @@ static void s_gol_update_proc(Layer *layer, GContext *ctx) {
 
   gol_draw_grid(&s_gol_grid, ctx);
   gol_update_grid(&s_gol_grid, &s_gol_grid_aux, s_gol_rule);
-  /* gol_update_grid_n_generations(1, &s_gol_grid, &s_gol_grid_aux, s_gol_rule); */
+  /* gol_update_grid_n_generations(1, &s_gol_grid, &s_gol_grid_aux, s_gol_rule);
+   */
   /* gol_generation++; */
 
   static char time_buffer[16];
@@ -99,7 +113,7 @@ static void prv_init(void) {
   gol_grid_init(&s_gol_grid);
   gol_grid_init(&s_gol_grid_aux);
 
-  gol_randomize_grid(&s_gol_grid);
+  prv_load_state();
 
   s_window = window_create();
   window_set_click_config_provider(s_window, prv_click_config_provider);
@@ -112,14 +126,18 @@ static void prv_init(void) {
   window_stack_push(s_window, true);
 }
 
-static void prv_deinit(void) { window_destroy(s_window); }
+static void prv_deinit(void) {
+  prv_persist_state();
+
+  window_destroy(s_window);
+}
 
 static void timer_callback(void *data) {
-    s_current_frame = (s_current_frame + 1) % 4/* NUM_FRAMES */;
-    layer_mark_dirty(s_gol_layer);
-    
-    // Schedule next frame
-    app_timer_register(100, timer_callback, NULL);
+  s_current_frame = (s_current_frame + 1) % 4 /* NUM_FRAMES */;
+  layer_mark_dirty(s_gol_layer);
+
+  // Schedule next frame
+  app_timer_register(100, timer_callback, NULL);
 }
 
 int main(void) {
