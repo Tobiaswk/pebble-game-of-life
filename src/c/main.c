@@ -1,6 +1,5 @@
 #include <pebble.h>
 #include "life.h"
-/* #include "../../build/basalt/src/resource_ids.auto.h" */
 
 static time_t last_update = 0;
 
@@ -60,7 +59,8 @@ static void s_gol_update_proc(Layer *layer, GContext *ctx) {
   graphics_fill_rect(ctx, layer_get_bounds(s_gol_layer), 0, GCornerNone);
 
   gol_draw_grid(&s_gol_grid, ctx);
-  gol_update_grid_n_generations(1, &s_gol_grid, &s_gol_grid_aux, s_gol_rule);
+  gol_update_grid(&s_gol_grid, &s_gol_grid_aux, s_gol_rule);
+  /* gol_update_grid_n_generations(1, &s_gol_grid, &s_gol_grid_aux, s_gol_rule); */
   /* gol_generation++; */
 
   static char time_buffer[16];

@@ -94,7 +94,7 @@ void gol_update_grid(GOLGrid *grid1, GOLGrid *grid2,
       int old_val = gol_grid_get(grid1, row, col);
       int new_val = gol_cell_lives(submatrix, rule);
 
-      gol_grid_set(grid2, row, col, gol_cell_lives(submatrix, rule));
+      gol_grid_set(grid2, row, col, new_val);
 
       if (old_val != new_val) {
         changed = true;
@@ -147,7 +147,7 @@ void gol_draw_grid(GOLGrid *grid, GContext *ctx) {
       // We never draw cells over time area for readabilty
       if ((((col >= 0 && col <= 74) || col > 100) ||
            ((row >= 0 && row <= 12) || row > 131))) {
-        // We only draw if ther is a cell
+        // We only draw if there is a cell
         if (gol_grid_get(grid, row, col)) {
           graphics_context_set_stroke_color(ctx, GColorWhite);
           graphics_draw_pixel(ctx, GPoint(row, col));
