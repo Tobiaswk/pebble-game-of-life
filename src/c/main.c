@@ -1,5 +1,5 @@
 #include "life.h"
-#include "pebble_extensions.h"
+#include "pebble_ext.h"
 #include <pebble.h>
 
 static uint32_t PERSIST_KEY = 0;

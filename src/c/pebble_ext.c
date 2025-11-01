@@ -1,4 +1,4 @@
-#include "pebble_extensions.h"
+#include "pebble_ext.h"
 
 int persist_write_data_chunked(const uint32_t key, void *data,
                                size_t data_size) {
